@@ -12,7 +12,10 @@ class User(AbstractUser):
 class Address(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     user = models.ForeignKey(
-        User, on_delete=models.SET_NULL, null=True, related_name="addresses"
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="addresses",
     )
     location_type = models.CharField(max_length=100)
     street = models.CharField(max_length=200)
@@ -31,22 +34,38 @@ class Product(models.Model):
 class Invoice(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
     user = models.ForeignKey(
-        User, on_delete=models.SET_NULL, null=True, related_name="invoices"
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="invoices",
     )
     order_total = models.DecimalField(max_digits=10, decimal_places=2)
     shipping_address = models.ForeignKey(
-        Address, on_delete=models.SET_NULL, null=True, related_name="shipping_address"
+        Address,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="shipping_address",
     )
     billing_address = models.ForeignKey(
-        Address, on_delete=models.SET_NULL, null=True, related_name="billing_address"
+        Address,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="billing_address",
     )
 
 
 class InvoiceProduct(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
-    product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.SET_NULL,
+        null=True,
+    )
     quantity = models.IntegerField()
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)
     invoice = models.ForeignKey(
-        Invoice, on_delete=models.SET_NULL, null=True, related_name="invoice_line_item"
+        Invoice,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="invoice_line_item",
     )

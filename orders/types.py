@@ -2,6 +2,7 @@ from uuid import UUID
 
 import strawberry_django
 from strawberry import auto
+
 from . import models
 
 

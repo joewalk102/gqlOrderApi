@@ -2,8 +2,12 @@
 import strawberry
 import strawberry_django
 from strawberry_django.optimizer import DjangoOptimizerExtension
-from orders.types import User, InvoiceProduct, Product, Address
+
+from orders.types import Address
 from orders.types import Invoice
+from orders.types import InvoiceProduct
+from orders.types import Product
+from orders.types import User
 
 
 @strawberry.type

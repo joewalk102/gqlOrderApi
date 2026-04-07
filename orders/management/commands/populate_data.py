@@ -8,13 +8,18 @@ Usage:
     python manage.py populate_data --clear   # wipe existing data first
 """
 
-import random
 import decimal
-from faker import Faker
+import random
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from faker import Faker
 
-from orders.models import User, Address, Product, Invoice, InvoiceProduct
+from orders.models import Address
+from orders.models import Invoice
+from orders.models import InvoiceProduct
+from orders.models import Product
+from orders.models import User
 
 fake = Faker("en_US")
 
@@ -29,13 +34,13 @@ PRODUCT_CATALOGUE = [
     ("Laptop Stand", "DESK", (24.99, 89.99)),
     ("Mechanical Keyboard", "PERIPH", (59.99, 249.99)),
     ("Ergonomic Mouse", "PERIPH", (29.99, 129.99)),
-    ("27\" 4K Monitor", "DISP", (299.99, 799.99)),
+    ('27" 4K Monitor', "DISP", (299.99, 799.99)),
     ("Webcam 1080p", "CAM", (39.99, 149.99)),
     ("External SSD 1TB", "STORAGE", (79.99, 199.99)),
     ("USB Hub 7-Port", "HUB", (19.99, 59.99)),
     ("LED Desk Lamp", "LIGHT", (14.99, 69.99)),
     ("Cable Management Kit", "DESK", (9.99, 34.99)),
-    ("Laptop Sleeve 15\"", "BAG", (14.99, 49.99)),
+    ('Laptop Sleeve 15"', "BAG", (14.99, 49.99)),
     ("Wireless Charging Pad", "CHARGE", (14.99, 59.99)),
     ("Smart Plug Wi-Fi", "SMART", (12.99, 39.99)),
     ("HDMI 2.1 Cable (10ft)", "CABLE", (12.99, 44.99)),
@@ -45,13 +50,13 @@ PRODUCT_CATALOGUE = [
     ("Adjustable Standing Desk", "FURN", (249.99, 999.99)),
     ("Desk Mat XL", "DESK", (19.99, 59.99)),
     ("Microphone USB Condenser", "AUDIO", (39.99, 199.99)),
-    ("Ring Light 18\"", "LIGHT", (29.99, 99.99)),
+    ('Ring Light 18"', "LIGHT", (29.99, 99.99)),
     ("Graphics Tablet", "INPUT", (49.99, 299.99)),
     ("VR Headset", "VR", (199.99, 499.99)),
     ("Smart Watch", "WEAR", (99.99, 399.99)),
     ("Fitness Tracker Band", "WEAR", (29.99, 129.99)),
     ("Noise-Cancelling Earbuds", "AUDIO", (49.99, 249.99)),
-    ("Portable Monitor 15.6\"", "DISP", (119.99, 299.99)),
+    ('Portable Monitor 15.6"', "DISP", (119.99, 299.99)),
     ("NVMe SSD 512GB", "STORAGE", (49.99, 129.99)),
     ("RAM 16GB DDR5", "MEMORY", (49.99, 149.99)),
     ("CPU Cooling Fan", "COOL", (19.99, 89.99)),
@@ -78,11 +83,56 @@ PRODUCT_CATALOGUE = [
 LOCATION_TYPES = ["home", "work", "home", "home", "work", "billing", "shipping"]
 
 US_STATES = [
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-    "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-    "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-    "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+    "AL",
+    "AK",
+    "AZ",
+    "AR",
+    "CA",
+    "CO",
+    "CT",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "ID",
+    "IL",
+    "IN",
+    "IA",
+    "KS",
+    "KY",
+    "LA",
+    "ME",
+    "MD",
+    "MA",
+    "MI",
+    "MN",
+    "MS",
+    "MO",
+    "MT",
+    "NE",
+    "NV",
+    "NH",
+    "NJ",
+    "NM",
+    "NY",
+    "NC",
+    "ND",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VT",
+    "VA",
+    "WA",
+    "WV",
+    "WI",
+    "WY",
 ]
 
 
@@ -193,7 +243,10 @@ class Command(BaseCommand):
 
             # Ensure unique username
             username = profile["username"]
-            while username in used_usernames or User.objects.filter(username=username).exists():
+            while (
+                username in used_usernames
+                or User.objects.filter(username=username).exists()
+            ):
                 username = fake.unique.user_name()
             used_usernames.add(username)
 
@@ -334,4 +387,3 @@ class Command(BaseCommand):
 
             if (invoice_num + 1) % 50 == 0 or (invoice_num + 1) == count:
                 self.stdout.write(f"  … {invoice_num + 1}/{count} invoices created")
-
